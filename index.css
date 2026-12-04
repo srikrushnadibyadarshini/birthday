@@ -1,0 +1,364 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME VARIABLES (overridden at runtime by ThemeProvider)
+   ========================================================================== */
+:root {
+  --color-primary: #a855f7;
+  --color-primary-light: #c084fc;
+  --color-primary-dark: #7e22ce;
+  --color-secondary: #f472b6;
+  --color-secondary-light: #fbcfe8;
+  --color-accent: #facc15;
+  --color-accent-light: #fde68a;
+  --color-surface: #150c24;
+  --color-surface-dark: #0b0014;
+  --font-display: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+
+  /* Semantic foreground & border tokens (dark-first) */
+  --text-primary: #f4f0ff;
+  --text-secondary: rgba(244, 240, 255, 0.8);
+  --text-muted: rgba(244, 240, 255, 0.58);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+}
+
+html.light {
+  --text-primary: #2c1654;
+  --text-secondary: rgba(44, 22, 84, 0.82);
+  --text-muted: rgba(44, 22, 84, 0.6);
+  --border-subtle: rgba(120, 60, 180, 0.2);
+}
+
+/* ==========================================================================
+   BASE RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-surface-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   CUSTOM SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   REUSABLE UTILITY CLASSES
+   ========================================================================== */
+.text-themed {
+  color: var(--text-primary);
+}
+.text-themed-secondary {
+  color: var(--text-secondary);
+}
+.text-themed-muted {
+  color: var(--text-muted);
+}
+.border-themed {
+  border-color: var(--border-subtle);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(120, 60, 180, 0.18);
+  box-shadow: 0 8px 30px rgba(107, 33, 168, 0.08);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-light),
+    var(--color-secondary),
+    var(--color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+}
+
+html.light .gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark),
+    var(--color-secondary),
+    var(--color-primary)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated gradient text */
+.gradient-text-animated {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-light),
+    var(--color-secondary),
+    var(--color-accent),
+    var(--color-primary-light)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% auto;
+  animation: gradientShift 4s linear infinite;
+}
+
+html.light .gradient-text-animated {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark),
+    var(--color-secondary),
+    var(--color-primary),
+    var(--color-primary-dark)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% auto;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+
+/* Shimmer sweep */
+.shimmer-bg {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+}
+
+/* Glow rings */
+.glow-ring {
+  box-shadow:
+    0 0 20px 0px var(--color-primary),
+    0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+.glow-ring:hover {
+  box-shadow:
+    0 0 36px 6px var(--color-primary),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.glow-ring-pink {
+  box-shadow:
+    0 0 20px 0px var(--color-secondary),
+    0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+.glow-ring-pink:hover {
+  box-shadow:
+    0 0 36px 6px var(--color-secondary),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Focus ring (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 3D flip-card (memory game) */
+.flip-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card-inner {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom cursor (desktop only) */
+.cursor-none-desktop {
+  cursor: none;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .cursor-none-desktop {
+    cursor: auto !important;
+  }
+}
+
+/* Section separator */
+.section-sep {
+  width: 60px;
+  height: 3px;
+  margin: 0 auto 32px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  opacity: 0.75;
+}
+
+/* Music bar animation */
+.music-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  transform-origin: bottom;
+  animation: musicBounce 0.75s ease-in-out infinite alternate;
+}
+html.light .music-bar {
+  background: var(--color-primary);
+}
+.music-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.music-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.music-bar:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes musicBounce {
+  from {
+    transform: scaleY(0.3);
+    opacity: 0.55;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Cake flame */
+@keyframes candleFlicker {
+  0% {
+    transform: translateX(-50%) scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: translateX(-50%) scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: translateX(-50%) scale(0.95) rotate(-1deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.1) rotate(1deg);
+    opacity: 1;
+  }
+}
+.animate-candle-flicker {
+  animation: candleFlicker 0.45s ease-in-out infinite alternate;
+}
+
+/* Twinkle */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Lantern rise */
+@keyframes lanternRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-130vh) translateX(45px);
+    opacity: 0;
+  }
+}
+.animate-lantern-rise {
+  animation: lanternRise 9s ease-in forwards;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px 0px var(--color-primary);
+  }
+  50% {
+    box-shadow: 0 0 48px 12px var(--color-primary);
+  }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
